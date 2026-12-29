@@ -1,0 +1,140 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1160px,92%);margin:auto}
+.bar,.row,nav,.brand,.actions,.stats{display:flex;align-items:center;gap:20px}
+.bar{height:72px}
+.brand{font:bold 21px Georgia;gap:12px;margin-right:auto}
+.brand img{width:44px;border-radius:50%}
+a{color:inherit;text-decoration:none}
+nav{gap:32px;margin-right:20px;font-size:15px}
+nav a:hover,footer a{text-decoration:underline;text-underline-offset:5px}
+select,input,button{font:inherit;border:1px solid var(--line);color:inherit;background:#fffdf6;border-radius:8px;padding:10px 16px}
+button,select{cursor:pointer}
+button:hover{background:#ece5d1}
+select{color:#fff;border-color:#5c7465;background:#153d34;padding:7px 12px}
+.kicker{font-size:12px;letter-spacing:.18em;font-weight:750;color:#726039}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;margin:0}
+h2{font-size:clamp(30px,3vw,42px);margin:6px 0;overflow-wrap:anywhere}
+section{padding:38px 0}
+.row{justify-content:space-between;flex-wrap:wrap}
+.actions{gap:8px}
+.search{position:relative}
+#results{position:absolute;top:100%;right:0;width:100%;max-height:280px;overflow:auto;z-index:2;background:white;box-shadow:0 8px 24px #14382d26}
+#results button{border:0;display:block;width:100%;text-align:left;overflow-wrap:anywhere}
+.stats{gap:0;margin:24px 0;padding:22px 0;border-block:1px solid var(--line)}
+.stats div{flex:1;text-align:center;color:var(--muted);font-size:14px;border-right:1px solid var(--line)}
+.stats div:last-child{border:none}
+.stats b{font:bold 28px Georgia;display:block;color:var(--ink);margin-bottom:4px}
+#months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:24px 0}
+#months button{padding:12px 2px;font-weight:bold}
+#months small{display:block;font-weight:400;font-size:12px;margin-top:3px}
+#months .locked{background:#ebe9df;color:#65706a}
+#months [aria-pressed=true]{background:#154539;color:#fff;border-color:#154539}
+#months [aria-pressed=true] small{color:var(--gold)}
+.divider{margin:36px 0 20px}
+#award{color:#77501e}
+#hunts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+article{background:#fffdf6;border:1px solid var(--line);border-radius:14px;text-align:center;padding:20px 13px;overflow-wrap:anywhere}
+article img{width:min(80%,132px);display:block;margin:auto auto 12px}
+article.unearned img{filter:grayscale(1);opacity:.36}
+article small{color:#77501e;text-transform:uppercase;letter-spacing:.08em;font-weight:bold}
+h3{font-size:21px;margin:9px 0}
+article p,.hint,footer{font-size:14px;color:var(--muted)}
+article p{margin-bottom:0}
+.hint{margin-top:22px}
+#community,footer{border-top:1px solid var(--line)}
+footer{padding:20px 0 40px}
+#status{padding:12px;background:#f1e6c7;border-radius:6px}
+@media(max-width:900px){#hunts{grid-template-columns:repeat(3,1fr)}#months{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:620px){
+nav{display:none}.brand{font-size:17px}.brand img{width:34px}.bar{gap:4px;height:62px}
+#hunts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}article{padding:14px 8px}
+#months{grid-template-columns:repeat(4,1fr)}.stats b{font-size:21px}.stats div{font-size:12px}
+.actions,.search,input{width:100%;min-width:0}.actions button{white-space:nowrap;padding-inline:10px}
+h3{font-size:18px}section{padding:25px 0}
+}
+/* Journal panels share the exact artwork and geometry of the Discord annual page. */
+:root{--gold:#ffd379;--ink:#ebce9e;--muted:#c8b99f;--paper:#090f0f;--line:#473b2b}
+header{background:#040909;color:var(--ink);border-bottom:1px solid #a07540}
+#overview{width:100%;aspect-ratio:1.5;position:relative;background:url(overview.png) center/contain no-repeat;container-type:inline-size;margin:22px 0}
+#date{position:absolute;top:19.9%;left:50%;transform:translate(-50%,-50%);font:2.5cqw Georgia;letter-spacing:.23em;color:#edb778}
+#panels{position:absolute;inset:23.3% 3.8% 9.7%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:3.5% 1.6%}
+#panels button{background:none;position:relative;border:0;padding:0;border-radius:0}
+#panels button:hover{background:#f6ba5e0d;outline:1px solid #cd955b}
+#panels img,#panels span{position:absolute;top:64%;left:50%;transform:translate(-50%,-50%);height:69%}
+#panels span{height:auto;font:4cqw Georgia;color:#897558}
+#panels small{position:absolute;right:9%;bottom:17%;font-size:1.3cqw}
+article,button,input,select,#results,#months .locked{background:#101818;color:var(--ink)}
+article{border-radius:4px}
+article small,.kicker,#award{color:#dfa859}
+button:hover,#months [aria-pressed=true]{background:#553c1d}
+#months .locked{color:#aeaa9c}
+#status{background:#262319;color:#ffdb99}
+#month{scroll-margin-top:18px}
+@media(max-width:620px){#panels small{font-size:1.65cqw}#overview{margin-inline:-3%;width:106%}}@font-face{font-family:Cinzel;src:url(fonts/Cinzel.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond.ttf) format("truetype");font-weight:400 800;font-display:swap}
+#date,#panels small,#chapter,#month,#hunts article small{font-family:Cinzel,Georgia,serif;font-weight:600}
+#panels img,#panels span{left:36%}
+#panels small{position:absolute;inset:35% auto auto 72%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;height:55%;width:28%;font-size:1.13cqw;text-transform:uppercase;color:#c4a278}
+#panels b{font-size:2.5cqw;font-weight:600}
+#panels em{display:flex;align-items:center;gap:.3cqw;font:1cqw Georgia;width:100%;margin:.12cqw 0}
+#panels em:before,#panels em:after{content:"";height:1px;background:currentColor;flex:1}
+#panels .gold{color:#ffdc85}#panels .silver{color:#e1e8ef}#panels .bronze{color:#eeac78}
+#chapter{
+  margin-top:30px;scroll-margin-top:12px;color:#331b0c;
+  padding:5% 10% 14% 11%;text-align:center;
+  background:#f3d297 url(parchment.jpg) center/100% 100% no-repeat;
+}
+.chapter-title{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;width:86%;margin:auto}
+.chapter-title b{font-size:clamp(15px,1.6vw,22px);color:#633410}
+#month{font-size:clamp(26px,4vw,55px);text-transform:uppercase}
+#award{color:#693913;display:flex;gap:9px;align-items:center;justify-content:center;margin:10px 0 20px;min-height:26px}
+#award strong{padding-inline:8px;font-size:19px}
+#hunts{gap:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#hunts article{border:none;background:none;padding:12px 10px 20px;color:#321b0e;min-width:0}
+#hunts article img{width:min(100%,152px);margin-bottom:4px}
+#hunts article small{font-size:clamp(11px,1vw,13px);letter-spacing:.02em;color:#60300c}
+#hunts article h3,#hunts>h3{font:600 clamp(22px,2vw,27px)/1.05 "EB Garamond",Georgia,serif}
+#hunts article p{font:500 18px/1.23 "EB Garamond",Georgia,serif;color:#472a13;margin:6px 0}
+#hunts article.unearned img{opacity:.36;filter:grayscale(1) sepia(1);mix-blend-mode:multiply}
+#hunts>h3{grid-column:1/-1;margin:12% 5%}
+@media(min-width:961px){#hunts article:nth-child(n+6){border-top:1px solid #83552f88;padding-top:22px}}
+@media(max-width:960px){#hunts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chapter{background:#ffdea0 url(parchment.jpg) center/auto 150% no-repeat;
+border:10px solid #80502d;border-width:36px 14px 46px 18px;
+border-image:url(parchment.jpg) 140 62 144 72 stretch;padding:0 2% 4%}
+.chapter-title{display:flex;flex-direction:column;gap:2px}
+.chapter-title b{font-size:14px}
+#award{gap:5px;font-size:13px}#award strong{font-size:16px}
+#hunts article{border-top:1px solid #83552f66;padding:12px 6px}
+#hunts article p{font-size:17px}
+}
+[hidden]{display:none!important}
+#cover{text-align:center;min-height:calc(100svh - 160px);padding:clamp(40px,7vh,90px) 0;
+  background:radial-gradient(ellipse at center,#24372b80,transparent 67%)}
+#cover .kicker{letter-spacing:.32em;text-transform:uppercase}
+#cover h1{font:600 clamp(32px,5.6vw,72px)/1.15 Cinzel,Georgia,serif;margin:12px auto 0;color:#ffe1a9}
+#cover img{display:block;margin:30px auto;width:min(64vw,38vh,350px);height:auto;filter:drop-shadow(0 12px 16px #0009)}
+#cover h2{font:600 clamp(23px,3vw,34px)/1.15 "EB Garamond",Georgia,serif}
+#cover p{color:var(--muted);margin:12px auto;max-width:32em}
+#cover strong{color:var(--gold);font-weight:500}
+#legacy-toggle,#medallion{display:inline-block;margin-top:16px;color:#ffe0a4;border:1px solid #996b38;
+background:#142821;border-radius:5px;padding:10px 16px;font:600 15px Cinzel,Georgia,serif}
+#legacy-toggle:hover,#medallion:hover,#honours button:hover{background:#51381e}
+#archive{text-align:center;margin-top:20px}
+#parchment{position:relative;container-type:inline-size;aspect-ratio:1.5;background:url(prologue.png) center/contain no-repeat;color:#321907}
+#parchment>*{position:absolute;transform:translate(-50%,-50%);font:600 2.85cqw/1 "EB Garamond",Georgia,serif}
+#parchment strong{top:70%;left:50%;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#parchment span{top:81.5%;left:50%;white-space:pre;font:600 1.92cqw/1 Cinzel,Georgia,serif}
+#transcript{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+#honours button{display:flex;gap:14px;align-items:center;text-align:left;overflow-wrap:anywhere;font:600 23px "EB Garamond",Georgia,serif}
+#honours img{width:64px}
+@media(max-width:740px){
+ #transcript{position:static;clip-path:none;height:auto;width:auto;margin-top:16px}
+ #transcript h2{font:600 23px Cinzel,Georgia,serif}
+ #transcript p{font-size:14px;margin:4px 0}
+ #records{display:grid;grid-template:repeat(5,auto)/1fr 1fr;grid-auto-flow:column;gap:0 5%;margin:12px 0 18px}
+ #records div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font:500 18px "EB Garamond",Georgia,serif}
+ #legacy-summary{font-size:14px}
+}
